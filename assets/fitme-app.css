@@ -2317,8 +2317,8 @@
     .footer-copy { font-size: 12px; color: var(--muted); font-family: 'DM Sans', sans-serif; }
 
     /* TOAST */
-    .toast { position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--accent); color: var(--on-accent); padding: 14px 28px; border-radius: 100px; font-size: 15px; font-weight: 700; letter-spacing: 0.3px; transition: transform 0.3s; z-index: 10050; white-space: nowrap; max-width: min(92vw, 420px); overflow: hidden; text-overflow: ellipsis; font-family: 'DM Sans', sans-serif; box-shadow: 0 10px 36px rgba(0,0,0,0.45); }
-    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast { position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%) translateY(12px); background: var(--accent); color: var(--on-accent); padding: 14px 28px; border-radius: 100px; font-size: 15px; font-weight: 700; letter-spacing: 0.3px; transition: transform 0.3s, opacity 0.3s; z-index: 10050; white-space: nowrap; max-width: min(92vw, 420px); overflow: hidden; text-overflow: ellipsis; font-family: 'DM Sans', sans-serif; box-shadow: 0 10px 36px rgba(0,0,0,0.45); opacity: 0; visibility: hidden; pointer-events: none; }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; pointer-events: auto; }
     .toast.toast--ok { background: #47ff8a; color: #0a0a0a; }
 
     /* Simple measure mode: core 3 only */

@@ -27,7 +27,7 @@
       'hero-sheet-secondary':'반품 줄이는 법',
       'hero-sheet-note':'사진·가입 없음 · 키·몸무게·허리만으로 시작',
       'hero-sheet-tab-m':'남성 예시','hero-sheet-tab-f':'여성 예시',
-      'hero-sheet-m-who':'남성 · 창업자 예시','hero-sheet-m-stats':'175cm · 78kg · 2XL · 허리 32',
+      'hero-sheet-m-who':'남성 · 창업자 예시','hero-sheet-m-stats':'175cm · 78kg · 2XL · 어깨 55 · 허리 32 · 발 250',
       'hero-sheet-m-copy':'어깨는 오버핏이 맞지만, 허리는 남아요. 바지는 허리보다 밑위와 골반을 먼저 보세요.',
       'hero-sheet-f-who':'여성 · 예시','hero-sheet-f-stats':'162cm · 54kg · M · 허리 26',
       'hero-sheet-f-copy':'허리는 맞는데 엉덩이에서 당기면, 사이즈를 올리기 전에 골반을 보세요.',
@@ -454,7 +454,7 @@
       'hero-sheet-secondary':'How to return less',
       'hero-sheet-note':'No photo, no account · start with height, weight, and waist',
       'hero-sheet-tab-m':'Men’s example','hero-sheet-tab-f':'Women’s example',
-      'hero-sheet-m-who':'Men · founder example','hero-sheet-m-stats':'175cm · 78kg · 2XL · waist 32',
+      'hero-sheet-m-who':'Men · founder example','hero-sheet-m-stats':'175cm · 78kg · 2XL · shoulder 55 · waist 32 · foot 250',
       'hero-sheet-m-copy':'Shoulders suit an oversized top, but the waist is loose. For pants, check rise and hips before the waist size.',
       'hero-sheet-f-who':'Women · example','hero-sheet-f-stats':'162cm · 54kg · M · waist 26',
       'hero-sheet-f-copy':'If the waist fits but the hips pull, check hip circumference before going up a size.',
@@ -4254,11 +4254,12 @@
     const isMale = currentGender === 'male';
     const cfg = getUnitCfg();
 
-    // Homepage examples. Male matches the founder card (175 / 78 / 2XL / waist 32).
-    // The other segments are example numbers so all 12 slots are filled.
+    // Male uses the founder's measured segments only. Shoulder is acromion-to-acromion.
+    // Leg length 120cm is hip-to-knee 70 plus knee-to-ankle 50, so it is not a separate field.
+    // Female stays an unlabeled example with all 12 slots filled.
     const s = isMale
-      ? { h: 175, w: 78, head: 58, headH: 23, hat: 'M', shoulder: 47, chest: 108, top: '2XL', uArm: 34, lArm: 27, waistCm: 81.3, hip: 98, uLeg: 46, thigh: 58, lLeg: 39, foot: 265, footw: 'normal' }
-      : { h: 162, w: 54, head: 55, headH: 21, hat: 'M', shoulder: 37, chest: 84, top: 'M', uArm: 30, lArm: 24, waistCm: 66, hip: 92, uLeg: 41, thigh: 52, lLeg: 36, foot: 235, footw: 'normal' };
+      ? { h: 175, w: 78, shoulder: 55, top: '2XL', waistCm: 81.3, uLeg: 70, lLeg: 50, foot: 250, real: true }
+      : { h: 162, w: 54, head: 55, headH: 21, hat: 'M', shoulder: 37, chest: 84, top: 'M', uArm: 30, lArm: 24, waistCm: 66, hip: 92, uLeg: 41, thigh: 52, lLeg: 36, foot: 235, footw: 'normal', real: false };
 
     const len = (cm) => cfg.length === 'in' ? (cm / 2.54).toFixed(1) : cm;
     const wt = (kg) => cfg.weight === 'lb' ? (kg / 0.4536).toFixed(0) : kg;
@@ -4266,39 +4267,49 @@
     const footDisp = (cfg.foot === 'US size' || cfg.foot === 'EU') ? mmToFoot(s.foot, cfg.foot) : s.foot;
 
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+    ['input-height','input-weight','head-circ','head-height','shoulder-width','chest-circ','upper-arm-len','lower-arm-len','waist-circ','hip-circ','upper-leg-len','upper-leg-circ','lower-leg-len','foot-size'].forEach(function (id) { set(id, ''); });
+    ['hat','top','footw'].forEach(function (group) {
+      delete radioSelections[group];
+      const box = document.getElementById('radio-' + group);
+      if (box) box.querySelectorAll('.radio-btn').forEach(function (btn) { btn.classList.remove('selected'); });
+    });
     set('input-height', len(s.h));
     set('input-weight', wt(s.w));
-    set('head-circ', len(s.head));
-    set('head-height', len(s.headH));
     set('shoulder-width', len(s.shoulder));
-    set('chest-circ', len(s.chest));
-    set('upper-arm-len', len(s.uArm));
-    set('lower-arm-len', len(s.lArm));
     set('waist-circ', waistDisp);
-    set('hip-circ', len(s.hip));
     set('upper-leg-len', len(s.uLeg));
-    set('upper-leg-circ', len(s.thigh));
     set('lower-leg-len', len(s.lLeg));
     set('foot-size', footDisp);
-    selectRadio('hat', s.hat);
     selectRadio('top', s.top);
-    selectRadio('footw', s.footw);
+    if (!s.real) {
+      set('head-circ', len(s.head));
+      set('head-height', len(s.headH));
+      set('chest-circ', len(s.chest));
+      set('upper-arm-len', len(s.uArm));
+      set('lower-arm-len', len(s.lArm));
+      set('hip-circ', len(s.hip));
+      set('upper-leg-circ', len(s.thigh));
+      selectRadio('hat', s.hat);
+      selectRadio('footw', s.footw);
+    }
 
     Object.keys(measurements).forEach(function (k) { delete measurements[k]; });
     measurements.height = { val: String(s.h) };
     measurements.weight = { val: String(s.w) };
-    measurements.head = { circ: String(s.head), height: String(s.headH), hat: s.hat };
     measurements.shoulder = { width: String(s.shoulder) };
-    measurements.chest = { circ: String(s.chest), size: s.top };
-    measurements['upper-arm'] = { len: String(s.uArm) };
-    measurements['lower-arm'] = { len: String(s.lArm) };
+    measurements.chest = s.real ? { circ: '', size: s.top } : { circ: String(s.chest), size: s.top };
     measurements.waist = { circ: String(s.waistCm), inch: (s.waistCm / 2.54).toFixed(1) };
-    measurements.hip = { circ: String(s.hip) };
-    measurements['upper-leg'] = { len: String(s.uLeg), circ: String(s.thigh) };
+    measurements['upper-leg'] = s.real ? { len: String(s.uLeg), circ: '' } : { len: String(s.uLeg), circ: String(s.thigh) };
     measurements['lower-leg'] = { len: String(s.lLeg) };
-    measurements.foot = { size: String(s.foot), width: s.footw };
+    measurements.foot = s.real ? { size: String(s.foot) } : { size: String(s.foot), width: s.footw };
+    if (!s.real) {
+      measurements.head = { circ: String(s.head), height: String(s.headH), hat: s.hat };
+      measurements['upper-arm'] = { len: String(s.uArm) };
+      measurements['lower-arm'] = { len: String(s.lArm) };
+      measurements.hip = { circ: String(s.hip) };
+    }
 
-    filledCount = 12;
+    filledCount = Object.keys(measurements).length;
     setExtraMeasures(true);
     updateProgress();
     updateSavedList();
@@ -5857,7 +5868,7 @@
 
   function showToast(msg, opts) {
     const el = document.getElementById('toast');
-    if (!el) return;
+    if (!el || !msg) return;
     el.textContent = msg;
     el.classList.toggle('toast--ok', !!(opts && opts.ok));
     el.classList.add('show');
