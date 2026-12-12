@@ -190,7 +190,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+Thai:wght@300;400;500;700&family=Noto+Sans+Arabic:wght@300;400;500;700&family=Noto+Sans+Devanagari:wght@300;400;500;700&family=DM+Sans:wght@300;400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+Thai:wght@300;400;500;700&family=Noto+Sans+Arabic:wght@300;400;500;700&family=Noto+Sans+Devanagari:wght@300;400;500;700&family=DM+Sans:wght@300;400;500;700&display=swap"></noscript>
-  <link rel="stylesheet" href="/assets/fitme-app.css?v=36">
+  <link rel="stylesheet" href="/assets/fitme-app.css?v=37">
 </head>
 <body>
 
@@ -232,50 +232,54 @@
 <!-- ===== HOME PAGE ===== -->
 <div id="page-home" class="page active">
 
-  <!-- HERO — publisher / guides first (AdSense content impression) -->
-  <div class="hero hero--poster hero--editorial">
-    <div class="hero-poster-glow" aria-hidden="true"></div>
-    <div class="hero-poster-inner">
-      <div class="hero-poster-copy">
-        <div class="hero-tag" data-i18n="hero-tag-calc">핏 가이드 · 원문 25편+ · 1인 창업</div>
-        <h1 class="hero-poster-title" id="hero-headline-text">
-          <span class="hero-poster-line" data-i18n="hero-poster-line1">사이즈표에 속지 않는</span>
-          <span class="hero-poster-gradient" data-i18n="hero-poster-line2">핏 가이드</span>
+  <div class="hero hero--sheet">
+    <div class="sheet">
+      <div class="sheet-copy">
+        <p class="sheet-kicker" data-i18n="hero-sheet-kicker">반품이 반복된다면</p>
+        <h1 class="hero-poster-title sheet-title" id="hero-headline-text">
+          <span data-i18n="hero-poster-line1">사이즈표에</span>
+          <span data-i18n="hero-poster-line2">속지 않는 핏 가이드</span>
         </h1>
-        <p class="hero-poster-sub" data-i18n="hero-poster-sub">반품이 반복될 때 — 몸이 이상한 게 아니라 비율·실측을 모르는 경우가 많아요. 창업자가 직접 쓴 가이드를 먼저 읽고, 필요할 때만 아래 비율 분석을 쓰세요.</p>
-        <div class="hero-poster-cta">
-          <a class="hero-btn hero-btn--poster" href="#guides-hub-section" data-home-anchor="guides-hub-section" data-i18n="hero-btn-measure">추천 가이드 보기 →</a>
-          <button type="button" class="hero-sample-link" onclick="startMeasuring()" data-i18n="hero-btn-calc">비율 분석 열기 ↓</button>
+        <p class="sheet-lead" data-i18n="hero-sheet-lead">몸이 이상한 게 아니에요. 어깨·허리·다리 비율을 모르면 같은 사이즈도 다르게 맞아요.</p>
+        <div class="sheet-actions">
+          <a class="cta-btn sheet-btn sheet-btn--primary" href="#analysis" data-home-anchor="analysis" data-i18n="hero-sheet-primary">내 비율 분석하기</a>
+          <a class="sheet-btn" href="/blog/blog27" data-i18n="hero-sheet-secondary">반품 줄이는 법</a>
         </div>
-        <div class="hero-pill-row" aria-label="Publisher signals">
-          <span class="hero-pill" data-i18n="hero-pill-1">✍️ 원문 가이드</span>
-          <span class="hero-pill" data-i18n="hero-pill-2">🇰🇷·🇺🇸 KO/EN</span>
-          <span class="hero-pill" data-i18n="hero-pill-3">👤 창업자 작성</span>
-          <span class="hero-pill" data-i18n="hero-pill-4">🧮 도구는 보조</span>
-        </div>
+        <p class="sheet-note" data-i18n="hero-sheet-note">사진·가입 없음 · 키·몸무게·허리만으로 시작</p>
       </div>
-      <div class="hero-poster-visual">
-        <div class="hero-guide-stack" aria-label="Featured guides">
-          <a href="/blog/blog1" class="hero-guide-card" data-guide-slug="blog1">
-            <span class="hero-guide-kicker" data-i18n="guides-hub-1-kicker">팬츠 핏</span>
-            <span class="hero-guide-title" data-i18n="guides-hub-1-title">나에게 맞는 팬츠 핏 완전 가이드</span>
-          </a>
-          <a href="/blog/blog8" class="hero-guide-card hero-guide-card--mid" data-guide-slug="blog8">
-            <span class="hero-guide-kicker" data-i18n="guides-hub-2-kicker">WHR</span>
-            <span class="hero-guide-title" data-i18n="guides-hub-2-title">허리-골반 비율(WHR) 측정법</span>
-          </a>
-          <a href="/blog/blog18" class="hero-guide-card hero-guide-card--front" data-guide-slug="blog18">
-            <span class="hero-guide-kicker" data-i18n="guides-hub-3-kicker">배형</span>
-            <span class="hero-guide-title" data-i18n="guides-hub-3-title">서양배형 체형 코디 완전 가이드</span>
-          </a>
+      <aside class="sheet-card" aria-label="Example result">
+        <div class="sheet-pills" role="tablist">
+          <button type="button" class="sheet-pill is-on" data-sheet-ex="male" data-i18n="hero-sheet-tab-m">남성 예시</button>
+          <button type="button" class="sheet-pill" data-sheet-ex="female" data-i18n="hero-sheet-tab-f">여성 예시</button>
         </div>
-      </div>
-    </div>
-    <div class="hero-scroll-hint" onclick="document.getElementById('guides-hub-section')?.scrollIntoView({behavior:'smooth'})">
-      <span data-i18n="hero-scroll-hint-calc">👇 아래에서 <strong>추천 가이드</strong>부터 보세요</span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        <div class="sheet-ex" data-ex="male">
+          <p class="sheet-who" data-i18n="hero-sheet-m-who">남성 · 창업자 예시</p>
+          <p class="sheet-stats" data-i18n="hero-sheet-m-stats">175cm · 78kg · 2XL · 허리 32</p>
+          <p class="sheet-copyline" data-i18n="hero-sheet-m-copy">어깨는 오버핏이 맞지만, 허리는 남아요. 바지는 허리보다 밑위와 골반을 먼저 보세요.</p>
+        </div>
+        <div class="sheet-ex" data-ex="female" hidden>
+          <p class="sheet-who" data-i18n="hero-sheet-f-who">여성 · 예시</p>
+          <p class="sheet-stats" data-i18n="hero-sheet-f-stats">162cm · 54kg · M · 허리 26</p>
+          <p class="sheet-copyline" data-i18n="hero-sheet-f-copy">허리는 맞는데 엉덩이에서 당기면, 사이즈를 올리기 전에 골반을 보세요.</p>
+        </div>
+        <a class="sheet-link" href="/blog/blog29" data-i18n="hero-sheet-link-rise">바지 밑위, 어떻게 봐야 안 실패할까?</a>
+        <a class="sheet-link" href="/blog/blog27" data-i18n="hero-sheet-link-chart">무신사 실측표 읽는 법</a>
+      </aside>
     </div>
   </div>
+  <script>
+    document.querySelectorAll('[data-sheet-ex]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var name = btn.getAttribute('data-sheet-ex');
+        document.querySelectorAll('[data-sheet-ex]').forEach(function (b) {
+          b.classList.toggle('is-on', b === btn);
+        });
+        document.querySelectorAll('.sheet-ex').forEach(function (panel) {
+          panel.hidden = panel.getAttribute('data-ex') !== name;
+        });
+      });
+    });
+  </script>
 
   <!-- Static publisher content: crawlable without JS (AdSense content-quality review) -->
   <section class="publisher-intro" id="publisher-intro" aria-label="About FITME">
