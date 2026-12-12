@@ -190,7 +190,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+Thai:wght@300;400;500;700&family=Noto+Sans+Arabic:wght@300;400;500;700&family=Noto+Sans+Devanagari:wght@300;400;500;700&family=DM+Sans:wght@300;400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+Thai:wght@300;400;500;700&family=Noto+Sans+Arabic:wght@300;400;500;700&family=Noto+Sans+Devanagari:wght@300;400;500;700&family=DM+Sans:wght@300;400;500;700&display=swap"></noscript>
-  <link rel="stylesheet" href="/assets/fitme-app.css?v=37">
+  <link rel="stylesheet" href="/assets/fitme-app.css?v=38">
 </head>
 <body>
 
@@ -243,6 +243,7 @@
         <p class="sheet-lead" data-i18n="hero-sheet-lead">몸이 이상한 게 아니에요. 어깨·허리·다리 비율을 모르면 같은 사이즈도 다르게 맞아요.</p>
         <div class="sheet-actions">
           <a class="cta-btn sheet-btn sheet-btn--primary" href="#analysis" data-home-anchor="analysis" data-i18n="hero-sheet-primary">내 비율 분석하기</a>
+          <button type="button" class="sheet-btn" data-i18n="hero-sheet-sample" onclick="trySampleValues(document.querySelector('.sheet-pill.is-on').getAttribute('data-sheet-ex'))">예시 결과 보기</button>
           <a class="sheet-btn" href="/blog/blog27" data-i18n="hero-sheet-secondary">반품 줄이는 법</a>
         </div>
         <p class="sheet-note" data-i18n="hero-sheet-note">사진·가입 없음 · 키·몸무게·허리만으로 시작</p>
@@ -252,12 +253,12 @@
           <button type="button" class="sheet-pill is-on" data-sheet-ex="male" data-i18n="hero-sheet-tab-m">남성 예시</button>
           <button type="button" class="sheet-pill" data-sheet-ex="female" data-i18n="hero-sheet-tab-f">여성 예시</button>
         </div>
-        <div class="sheet-ex" data-ex="male">
+        <div class="sheet-ex" data-ex="male" role="button" tabindex="0">
           <p class="sheet-who" data-i18n="hero-sheet-m-who">남성 · 창업자 예시</p>
           <p class="sheet-stats" data-i18n="hero-sheet-m-stats">175cm · 78kg · 2XL · 허리 32</p>
           <p class="sheet-copyline" data-i18n="hero-sheet-m-copy">어깨는 오버핏이 맞지만, 허리는 남아요. 바지는 허리보다 밑위와 골반을 먼저 보세요.</p>
         </div>
-        <div class="sheet-ex" data-ex="female" hidden>
+        <div class="sheet-ex" data-ex="female" role="button" tabindex="0" hidden>
           <p class="sheet-who" data-i18n="hero-sheet-f-who">여성 · 예시</p>
           <p class="sheet-stats" data-i18n="hero-sheet-f-stats">162cm · 54kg · M · 허리 26</p>
           <p class="sheet-copyline" data-i18n="hero-sheet-f-copy">허리는 맞는데 엉덩이에서 당기면, 사이즈를 올리기 전에 골반을 보세요.</p>
@@ -277,6 +278,17 @@
         document.querySelectorAll('.sheet-ex').forEach(function (panel) {
           panel.hidden = panel.getAttribute('data-ex') !== name;
         });
+      });
+    });
+    document.querySelectorAll('.sheet-ex').forEach(function (panel) {
+      function openExample() {
+        if (typeof trySampleValues === 'function') trySampleValues(panel.getAttribute('data-ex'));
+      }
+      panel.addEventListener('click', openExample);
+      panel.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        openExample();
       });
     });
   </script>
@@ -1679,7 +1691,7 @@
 
 <div class="toast" id="toast"></div>
 
-<script defer src="/assets/fitme-app.js?v=51"></script>
+<script defer src="/assets/fitme-app.js?v=52"></script>
 <style>
   @keyframes bounce { 0%, 100% { transform: translateX(-8px); } 50% { transform: translateX(8px); } }
 </style>

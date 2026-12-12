@@ -23,6 +23,7 @@
       'hero-sheet-kicker':'반품이 반복된다면',
       'hero-sheet-lead':'몸이 이상한 게 아니에요. 어깨·허리·다리 비율을 모르면 같은 사이즈도 다르게 맞아요.',
       'hero-sheet-primary':'내 비율 분석하기',
+      'hero-sheet-sample':'예시 결과 보기',
       'hero-sheet-secondary':'반품 줄이는 법',
       'hero-sheet-note':'사진·가입 없음 · 키·몸무게·허리만으로 시작',
       'hero-sheet-tab-m':'남성 예시','hero-sheet-tab-f':'여성 예시',
@@ -449,6 +450,7 @@
       'hero-sheet-kicker':'If returns keep happening',
       'hero-sheet-lead':'Your body isn’t the problem. The same size fits differently once you know shoulder, waist, and leg ratios.',
       'hero-sheet-primary':'Check my proportions',
+      'hero-sheet-sample':'See the example result',
       'hero-sheet-secondary':'How to return less',
       'hero-sheet-note':'No photo, no account · start with height, weight, and waist',
       'hero-sheet-tab-m':'Men’s example','hero-sheet-tab-f':'Women’s example',
@@ -4247,45 +4249,57 @@
     _hlTimer = setInterval(() => goHeadline((_hlIdx + 1) % 3), 4000);
   }
 
-  function trySampleValues() {
+  function trySampleValues(gender) {
+    if (gender === 'male' || gender === 'female') setGender(gender);
     const isMale = currentGender === 'male';
     const cfg = getUnitCfg();
 
-    // Sample data: male 175cm/72kg/shoulder44/waist78cm/hip94 | female 163cm/54kg/shoulder37/waist68cm/hip91
+    // Homepage examples. Male matches the founder card (175 / 78 / 2XL / waist 32).
+    // The other segments are example numbers so all 12 slots are filled.
     const s = isMale
-      ? { h: 175, w: 72, shoulder: 44, waistCm: 78, hip: 94, uLeg: 48, lLeg: 40 }
-      : { h: 163, w: 54, shoulder: 37, waistCm: 68, hip: 91, uLeg: 44, lLeg: 37 };
+      ? { h: 175, w: 78, head: 58, headH: 23, hat: 'M', shoulder: 47, chest: 108, top: '2XL', uArm: 34, lArm: 27, waistCm: 81.3, hip: 98, uLeg: 46, thigh: 58, lLeg: 39, foot: 265, footw: 'normal' }
+      : { h: 162, w: 54, head: 55, headH: 21, hat: 'M', shoulder: 37, chest: 84, top: 'M', uArm: 30, lArm: 24, waistCm: 66, hip: 92, uLeg: 41, thigh: 52, lLeg: 36, foot: 235, footw: 'normal' };
 
-    // Convert to display units
-    const dispH   = cfg.length === 'in' ? (s.h / 2.54).toFixed(1) : s.h;
-    const dispW   = cfg.weight === 'lb' ? (s.w / 0.4536).toFixed(0) : s.w;
-    const dispSh  = cfg.length === 'in' ? (s.shoulder / 2.54).toFixed(1) : s.shoulder;
-    const dispWaist = cfg.waist === 'cm' ? s.waistCm : (s.waistCm / 2.54).toFixed(1);
-    const dispHip = cfg.length === 'in' ? (s.hip / 2.54).toFixed(1) : s.hip;
-    const dispUL  = cfg.length === 'in' ? (s.uLeg / 2.54).toFixed(1) : s.uLeg;
-    const dispLL  = cfg.length === 'in' ? (s.lLeg / 2.54).toFixed(1) : s.lLeg;
+    const len = (cm) => cfg.length === 'in' ? (cm / 2.54).toFixed(1) : cm;
+    const wt = (kg) => cfg.weight === 'lb' ? (kg / 0.4536).toFixed(0) : kg;
+    const waistDisp = cfg.waist === 'cm' ? s.waistCm : (s.waistCm / 2.54).toFixed(1);
+    const footDisp = (cfg.foot === 'US size' || cfg.foot === 'EU') ? mmToFoot(s.foot, cfg.foot) : s.foot;
 
-    // Fill input fields
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
-    set('input-height', dispH);
-    set('input-weight', dispW);
-    set('shoulder-width', dispSh);
-    set('waist-circ', dispWaist);
-    set('hip-circ', dispHip);
-    set('upper-leg-len', dispUL);
-    set('lower-leg-len', dispLL);
+    set('input-height', len(s.h));
+    set('input-weight', wt(s.w));
+    set('head-circ', len(s.head));
+    set('head-height', len(s.headH));
+    set('shoulder-width', len(s.shoulder));
+    set('chest-circ', len(s.chest));
+    set('upper-arm-len', len(s.uArm));
+    set('lower-arm-len', len(s.lArm));
+    set('waist-circ', waistDisp);
+    set('hip-circ', len(s.hip));
+    set('upper-leg-len', len(s.uLeg));
+    set('upper-leg-circ', len(s.thigh));
+    set('lower-leg-len', len(s.lLeg));
+    set('foot-size', footDisp);
+    selectRadio('hat', s.hat);
+    selectRadio('top', s.top);
+    selectRadio('footw', s.footw);
 
-    // Inject directly into measurements object (internal cm/kg)
-    measurements['height']    = { val: String(s.h) };
-    measurements['weight']    = { val: String(s.w) };
-    measurements['shoulder']  = { width: String(s.shoulder) };
-    measurements['waist']     = { circ: String(s.waistCm), inch: (s.waistCm / 2.54).toFixed(1) };
-    measurements['hip']       = { circ: String(s.hip) };
-    measurements['upper-leg'] = { len: String(s.uLeg), circ: '' };
+    Object.keys(measurements).forEach(function (k) { delete measurements[k]; });
+    measurements.height = { val: String(s.h) };
+    measurements.weight = { val: String(s.w) };
+    measurements.head = { circ: String(s.head), height: String(s.headH), hat: s.hat };
+    measurements.shoulder = { width: String(s.shoulder) };
+    measurements.chest = { circ: String(s.chest), size: s.top };
+    measurements['upper-arm'] = { len: String(s.uArm) };
+    measurements['lower-arm'] = { len: String(s.lArm) };
+    measurements.waist = { circ: String(s.waistCm), inch: (s.waistCm / 2.54).toFixed(1) };
+    measurements.hip = { circ: String(s.hip) };
+    measurements['upper-leg'] = { len: String(s.uLeg), circ: String(s.thigh) };
     measurements['lower-leg'] = { len: String(s.lLeg) };
+    measurements.foot = { size: String(s.foot), width: s.footw };
 
-    // Update progress UI
-    filledCount = Object.keys(measurements).length;
+    filledCount = 12;
+    setExtraMeasures(true);
     updateProgress();
     updateSavedList();
     syncMeasureHudChips();
