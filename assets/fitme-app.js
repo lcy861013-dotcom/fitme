@@ -222,7 +222,7 @@
       'blog28-title':'키작남·172·175 코디 — 기장·하이라이즈','blog28-desc':'키가 작아서가 아니라 기장·허리선·신발 색이 짧게 보이게 만드는 경우. 실전 체크리스트.',
       'blog27-title':'실측 뜻 · 무신사 실측표 읽는 법','blog27-desc':'실측 뜻부터. 어깨·가슴·총장·밑위를 내 치수와 비교. 단면 vs 둘레.',
       'blog26-title':'2XL 오버핏인데도 어색할 때 — 라벨 말고 실측표','blog26-desc':'사이즈만 키우면 어깨·기장이 또 어긋납니다. 무신사·직구 전에 재야 할 어깨·가슴·총장 치수.',
-      'blog-tag-coord':'코디','blog-tag-pants':'바지',
+      'blog-tag-coord':'코디','blog-tag-pants':'바지','blog-tag-shopping':'쇼핑',
       'section-label':'👇 재보고 싶은 부위를 눌러 보세요',
       'figure-intro-1':'<strong>먼저 3개만</strong> — <strong>키 · 몸무게 · 허리</strong>를 넣으면 바로 분석할 수 있어요.',
       'figure-intro-2':'어깨·골반 등은 <strong>더 많은 부위</strong>에서 추가. 줄자 없이 재기는 각 입력 화면에서 펼치세요.',
@@ -650,7 +650,7 @@
       'blog28-title':'Shorter Height Outfits (172–175): Rise &amp; Inseam','blog28-desc':'It is often hem, waistline, and shoe color — not height. High-rise and matching tones checklist.',
       'blog27-title':'How to Read Size Charts (Flat vs Circ)','blog27-desc':'What garment measurements mean — compare cm on the chart, not L/XL suggestions.',
       'blog26-title':'2XL Oversize Wrong on Shoulders? Measure First','blog26-desc':'2XL for comfort but seams pinch? Shoulder, chest & length to check on ASOS, Amazon & DTC charts.',
-      'blog-tag-coord':'OUTFITS','blog-tag-pants':'PANTS',
+      'blog-tag-coord':'OUTFITS','blog-tag-pants':'PANTS','blog-tag-shopping':'Shopping',
       'section-label':'👇 Tap a body part to measure',
       'figure-intro-1':'<strong>Start with 3</strong> — <strong>height, weight, waist</strong> are enough for a first analysis.',
       'figure-intro-2':'Shoulders, hips & more are under <strong>More parts</strong>. No-tape helpers are collapsed inside each form.',
@@ -2700,7 +2700,27 @@
     } catch(e) {}
     return null;
   })();
-  function getUnitCfg() { return unitOverride || langUnits[currentLang] || langUnits.ko; }
+  function hasManualUnitOverride() {
+    try {
+      const s = localStorage.getItem('fitme_units');
+      if (!s) return false;
+      const p = JSON.parse(s);
+      return !!(p && p.cfg && !p.expiry);
+    } catch (e) {}
+    return false;
+  }
+  function getUnitCfg() {
+    if (unitOverride) return unitOverride;
+    if (currentLang === 'ko') return langUnits.ko;
+    return langUnits[currentLang] || langUnits.ko;
+  }
+  function applyKoreanMetricDefault() {
+    if (currentLang !== 'ko' || hasManualUnitOverride()) return;
+    const ko = langUnits.ko;
+    const cur = getUnitCfg();
+    if (cur.length === ko.length && cur.weight === ko.weight) return;
+    _applyUnitSettings({ length: ko.length, weight: ko.weight, waist: ko.waist, foot: ko.foot }, false);
+  }
 
   let currentLang = (function() {
     const saved = localStorage.getItem('fitme_lang');
@@ -3064,6 +3084,7 @@
     if (select) select.value = lang;
     document.documentElement.lang = lang;
     applyTranslations();
+    applyKoreanMetricDefault();
     _applyHeadline(_hlIdx, lang);
     syncHeroDemoVideoSrc();
     const demoVideo = document.getElementById('hero-demo-video');
@@ -3157,6 +3178,12 @@
     document.getElementById('unit-modal-backdrop').classList.remove('active');
     document.getElementById('unit-settings-modal').classList.remove('active');
   }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    const modal = document.getElementById('unit-settings-modal');
+    if (modal && modal.classList.contains('active')) closeUnitSettings();
+  });
 
   function selectUnitOpt(field, value) {
     if (!_pendingUnitCfg) return;
@@ -3257,7 +3284,8 @@
         const cc = (data.country_code || '').toUpperCase();
         _detectedCountry = cc;
         let cfg = null;
-        if (cc === 'US') cfg = { length: 'in', weight: 'lb', waist: 'inch', foot: 'US size' };
+        if (currentLang === 'ko') cfg = { length: 'cm', weight: 'kg', waist: 'inch', foot: 'mm' };
+        else if (cc === 'US') cfg = { length: 'in', weight: 'lb', waist: 'inch', foot: 'US size' };
         else if (cc === 'KR') cfg = { length: 'cm', weight: 'kg', waist: 'inch', foot: 'mm' };
         if (cfg) _applyUnitSettings(cfg, false);
       })
@@ -5910,6 +5938,7 @@
     })();
     window.getUnitCfg = getUnitCfg;
     window.currentLang = currentLang;
+    applyKoreanMetricDefault();
     // currentUnit is deprecated — unit state lives in unitOverride / getUnitCfg()
     window.currentUnit = getUnitCfg().length === 'in' ? 'imperial' : 'metric';
 
