@@ -94,14 +94,19 @@
 
         var ctaId = el.id || (el.className || '').toString().split(' ')[0] || 'cta';
         var label = (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80);
-        if (typeof window.fitmeGaEvent === 'function') {
-          window.fitmeGaEvent('cta_click', {
-            cta_id: ctaId,
-            cta_label: label,
-            target_url: href || '',
-            page_path: location.pathname,
-            page_title: document.title || '',
-          });
+        var ctaParams = {
+          cta_id: ctaId,
+          cta_label: label,
+          target_url: href || '',
+          page_path: location.pathname,
+          page_title: document.title || '',
+        };
+        if (el.classList && el.classList.contains('sheet-btn--primary') && href === '#analysis') {
+          ctaParams.cta_name = 'analyze_ratio';
+          ctaParams.location = 'hero';
+        }
+        if (typeof gtag === 'function' && typeof window.fitmeGaEvent === 'function') {
+          window.fitmeGaEvent('cta_click', ctaParams);
         }
       },
       true

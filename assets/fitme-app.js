@@ -4242,6 +4242,9 @@
   let _hlIdx = 0;
   let _hlTimer = null;
   let _isSampleResult = false;
+  let _analysisMethod = 'manual';
+  let _analysisRunId = 0;
+  let _analysisCompleteSentRun = 0;
 
   function _setHeadlineDots(idx) {
     document.querySelectorAll('.headline-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
@@ -4344,6 +4347,7 @@
     syncMeasureHudChips();
 
     _isSampleResult = true;
+    _analysisMethod = 'example';
     // Show toast and scroll to analysis, then auto-run
     const msg = currentLang === 'ko' ? '👀 샘플 값으로 분석합니다!' : '👀 Running sample analysis!';
     showToast(msg);
@@ -4538,7 +4542,7 @@
     const loadingLabel = currentLang === 'ko' ? '⏳ 분석 중...' : '⏳ Analyzing...';
     [btnD, btnM].forEach(b => { if (b) { b.disabled = true; b.textContent = loadingLabel; } });
     const restoreBtn = () => [btnD, btnM].forEach(b => { if (b) { b.disabled = false; b.textContent = t('analyze-btn'); } });
-    if (typeof fitmeGaEvent === 'function') fitmeGaEvent('analysis_start', { language: currentLang });
+    if (typeof gtag === 'function' && typeof fitmeGaEvent === 'function') fitmeGaEvent('analysis_start', { language: currentLang });
     try {
     const getVal = (p, key) => {
       if (!measurements[p]) return NaN;
@@ -4555,6 +4559,11 @@
           uArm = getVal('upper-arm', 'len'), lArm = getVal('lower-arm', 'len');
 
     if (isNaN(h) || isNaN(w)) { showToast(t('toast-need-data')); restoreBtn(); return; }
+
+    const analysisMethod = _analysisMethod === 'example' ? 'example' : 'manual';
+    _analysisMethod = 'manual';
+    _analysisRunId += 1;
+    const analysisRunId = _analysisRunId;
 
     const isMale = currentGender === 'male';
     const isKo = currentLang === 'ko';
@@ -5568,9 +5577,12 @@
     if (typeof window.renderSizeFinder === 'function') window.renderSizeFinder();
     restoreBtn();
     showToast(t('toast-done'));
-    if (typeof fitmeGaEvent === 'function') {
-      const sd = window._fitmeShareData || {};
-      fitmeGaEvent('analysis_complete', { body_type: sd.bodyType || '', language: currentLang });
+    if (_analysisCompleteSentRun !== analysisRunId) {
+      _analysisCompleteSentRun = analysisRunId;
+      if (typeof gtag === 'function' && typeof fitmeGaEvent === 'function') {
+        const sd = window._fitmeShareData || {};
+        fitmeGaEvent('analysis_complete', { method: analysisMethod, body_type: sd.bodyType || '', language: currentLang });
+      }
     }
     showResultFeedback();
 
