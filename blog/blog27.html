@@ -43,6 +43,9 @@ main{max-width:720px;margin:0 auto;padding:40px 20px 80px;}
 h1{font-family:'Black Han Sans',sans-serif;font-size:clamp(22px,5vw,34px);line-height:1.3;margin-bottom:10px;}
 .meta{font-size:13px;color:var(--muted);margin-bottom:36px;padding-bottom:24px;border-bottom:1px solid var(--border);}
 h2{font-family:'Black Han Sans',sans-serif;font-size:19px;margin:32px 0 12px;color:var(--text);}
+h2[id]{scroll-margin-top:156px;}
+.toc-list a{color:var(--accent);text-decoration:none;}
+.toc-list a:hover{text-decoration:underline;}
 p{font-size:15px;line-height:1.9;color:#d0d0d0;margin-bottom:18px;}
 ul,ol{margin:0 0 18px 20px;color:#d0d0d0;font-size:15px;line-height:1.85;}
 li{margin-bottom:8px;}
@@ -139,21 +142,21 @@ nav a:hover { color: var(--accent); }
   <p class="lead-answer"><strong>실측 뜻은 ‘옷을 펼쳐 잰 cm’ 또는 ‘내 몸을 잰 cm’입니다.</strong> 무신사에서 사이즈를 고를 때 제일 먼저 볼 곳은 ‘추천 사이즈’가 아니라 <em>실측표</em>예요. L/XL·키·몸무게 표는 참고만 하고, <strong>어깨·가슴(단면)·총장</strong>(바지는 <strong>허리·엉덩이·밑위·인심</strong>)을 내 메모와 ±1~2cm로 비교하세요.</p>
 
   <h2>목차</h2>
-  <ol>
-    <li>실측표가 필요한 이유 (제가 반품한 패턴)</li>
-    <li>상의에서 꼭 볼 숫자 3개</li>
-    <li>바지에서 꼭 볼 숫자 4개</li>
-    <li>단면 vs 둘레 — 가장 많이 헷갈리는 부분</li>
-    <li>주문 전 60초 체크리스트</li>
-    <li>리뷰에서 찾을 검색어</li>
-    <li>자주 묻는 질문</li>
+  <ol class="toc-list">
+    <li><a href="#sec-1">실측표가 필요한 이유 (제가 반품한 패턴)</a></li>
+    <li><a href="#sec-2">상의에서 꼭 볼 숫자 3개</a></li>
+    <li><a href="#sec-3">바지에서 꼭 볼 숫자 4개</a></li>
+    <li><a href="#sec-4">단면 vs 둘레 — 가장 많이 헷갈리는 부분</a></li>
+    <li><a href="#sec-5">주문 전 60초 체크리스트</a></li>
+    <li><a href="#sec-6">리뷰에서 찾을 검색어</a></li>
+    <li><a href="#sec-7">자주 묻는 질문</a></li>
   </ol>
 
-  <h2>1. 실측표가 필요한 이유</h2>
+  <h2 id="sec-1">1. 실측표가 필요한 이유</h2>
   <p>저는 무신사에서 “평소 L / 키 175 / 78kg면 L 추천”만 보고 산 적이 많아요. 결과적으로 <em>라벨은 L이 맞는데 나한테만 애매한</em> 옷이 반복됐습니다. 어깨는 뜨고, 기장은 길고, 바지는 허리는 맞는데 허벅지·밑위에서 실패.</p>
   <p>브랜드마다 L의 cm가 다르고, 같은 브랜드도 시즌·핏(슬림/오버)마다 표가 갈립니다. 그래서 <strong>내 치수 메모 ↔ 상품 실측</strong>이 없으면 운에 맡기는 쇼핑이 됩니다. 관련해서 오버핏만 키우다 실패한 이야기는 <a href="/blog/blog26" style="color:var(--accent);">2XL·오버핏 실측 가이드</a>에 적어 두었습니다.</p>
 
-  <h2>2. 상의 — 꼭 볼 숫자 3개</h2>
+  <h2 id="sec-2">2. 상의 — 꼭 볼 숫자 3개</h2>
   <table class="fit-table">
     <caption>상의 실측 비교 (예시 기준 · 개인 메모로 바꿔 쓰세요)</caption>
     <thead>
@@ -168,7 +171,7 @@ nav a:hover { color: var(--accent); }
   <p>소매 길이는 있으면 같이 보고, 없으면 리뷰 사진에서 손목·손등 위치를 봅니다. 어깨 재는 법이 필요하면 <a href="/blog/blog21" style="color:var(--accent);">혼자서 어깨 너비 재기</a>부터 하세요.</p>
   <div class="tip">💡 상세에 “실측은 측정 방법에 따라 1~3cm 차이”라고 적혀 있으면, 경계선(딱 ±0)보다는 <strong>여유 있는 쪽</strong>을 고르거나 패스하는 편이 반품이 적었습니다.</div>
 
-  <h2>3. 바지 — 꼭 볼 숫자 4개</h2>
+  <h2 id="sec-3">3. 바지 — 꼭 볼 숫자 4개</h2>
   <table class="fit-table">
     <caption>바지·청바지 실측 비교</caption>
     <thead>
@@ -183,7 +186,7 @@ nav a:hover { color: var(--accent); }
   </table>
   <p>허리만 맞고 엉덩이·허벅지가 안 맞는 경험은 <a href="/blog/blog8" style="color:var(--accent);">WHR·바지 허리 뜸</a> 글과도 이어집니다. 팬츠 핏 종류는 <a href="/blog/blog1" style="color:var(--accent);">슬림·와이드·테이퍼드 가이드</a>를 참고하세요. 허리밴드에서 가랑이까지는 <a href="/blog/blog29" style="color:var(--accent);">바지 밑위</a> 글을 보세요.</p>
 
-  <h2>4. 단면 vs 둘레 — 제일 많이 헷갈리는 부분</h2>
+  <h2 id="sec-4">4. 단면 vs 둘레 — 제일 많이 헷갈리는 부분</h2>
   <p>국내몰 실측표의 <strong>가슴 55</strong>는 대개 <em>단면</em>(옷을 바닥에 펼쳐 한쪽 폭)입니다. 둘레로 바꾸면 대략 <strong>110cm</strong>입니다. 해외몰은 둘레(circumference)로 적는 경우가 많아서, 무신사 숫자와 직구 숫자를 그대로 비교하면 두 배 차이가 납니다.</p>
   <p>확인 순서:</p>
   <ol>
@@ -192,7 +195,7 @@ nav a:hover { color: var(--accent); }
     <li>내 메모가 둘레면 ×2로 환산해 비교</li>
   </ol>
 
-  <h2>5. 주문 전 60초 체크리스트</h2>
+  <h2 id="sec-5">5. 주문 전 60초 체크리스트</h2>
   <ul class="check-list">
     <li>스마트폰 메모에 내 어깨 / 가슴(둘레 또는 단면) / 총장 (바지면 허리·엉덩이·밑위·인심)이 있는가</li>
     <li>상품 실측표에서 같은 단위(단면끼리·둘레끼리)로 비교했는가</li>
@@ -201,7 +204,7 @@ nav a:hover { color: var(--accent); }
     <li>확신이 없으면 장바구니에만 넣고 하루 뒤에 다시 보는가</li>
   </ul>
 
-  <h2>6. 리뷰에서 찾을 검색어</h2>
+  <h2 id="sec-6">6. 리뷰에서 찾을 검색어</h2>
   <p>별점 5점보다, 리뷰 검색창에 아래 단어를 넣어 보세요.</p>
   <ul>
     <li>상의: <strong>어깨, 솔기, 총장, 기장, 소매, 박시, 끼임</strong></li>
@@ -209,7 +212,7 @@ nav a:hover { color: var(--accent); }
   </ul>
   <p>“키 175 / L 구매 / 어깨 살짝 큼”처럼 <em>키+사이즈+부위</em>가 같이 적힌 리뷰가 가장 쓸모가 있었습니다.</p>
 
-  <h2>7. 자주 묻는 질문</h2>
+  <h2 id="sec-7">7. 자주 묻는 질문</h2>
   <div class="faq-block">
     <h3>실측 뜻은 뭔가요?</h3>
     <p>옷을 바닥에 펼쳐 잰 길이(또는 내 몸을 줄자로 잰 길이)를 cm로 적은 값입니다. 추천 사이즈·키몸무게 표와 다릅니다.</p>
@@ -253,7 +256,7 @@ nav a:hover { color: var(--accent); }
 <footer><p>© 2026 FITME. 모든 권리 보유. · <a href="/ko/privacy" style="color:var(--muted);">개인정보처리방침</a> · <a href="/ko/terms" style="color:var(--muted);">이용약관</a> · <a href="/ko/contact" style="color:var(--muted);">문의</a> · <a href="/ko/about" style="color:var(--muted);">소개</a></p></footer>
 <link rel="stylesheet" href="/assets/fitme-ads.css?v=11">
 <script defer src="/assets/fitme-ads.js?v=12"></script>
-<script defer src="/cookie-consent.js?v=12"></script>
+<script defer src="/cookie-consent.js?v=13"></script>
 <script defer src="/assets/fitme-share.js?v=8"></script>
 </body>
 </html>

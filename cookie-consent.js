@@ -8,7 +8,7 @@
     if (document.querySelector('link[data-fitme="ccss"]')) return;
     var l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = '/cookie-consent.css?v=8';
+    l.href = '/cookie-consent.css?v=9';
     l.setAttribute('data-fitme', 'ccss');
     document.head.appendChild(l);
   }
@@ -108,9 +108,22 @@
     );
   }
 
+  function syncBannerOffset() {
+    var el = document.getElementById('fitme-cc-banner');
+    var root = document.documentElement;
+    if (!el) {
+      root.classList.remove('fitme-cc-open');
+      root.style.removeProperty('--fitme-cc-h');
+      return;
+    }
+    root.classList.add('fitme-cc-open');
+    root.style.setProperty('--fitme-cc-h', el.offsetHeight + 'px');
+  }
+
   function removeBanner() {
     var el = document.getElementById('fitme-cc-banner');
     if (el) el.remove();
+    syncBannerOffset();
   }
 
   function notifyCookieResolved() {
@@ -331,6 +344,11 @@
     }
     b.innerHTML = copy.html;
     document.body.appendChild(b);
+    syncBannerOffset();
+    window.addEventListener('resize', syncBannerOffset);
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(syncBannerOffset).observe(b);
+    }
 
     b.querySelector('.fitme-cc-accept').addEventListener('click', fitmeAcceptAllCookies);
     b.querySelector('.fitme-cc-min').addEventListener('click', fitmeRejectNonEssential);

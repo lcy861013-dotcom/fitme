@@ -2322,8 +2322,17 @@
     .toast.toast--ok { background: #47ff8a; color: #0a0a0a; }
 
     /* Simple measure mode: core 3 only */
-    .measure-scan-stage.measure-simple .chip-extra,
-    .measure-scan-stage.measure-simple .body-mark-extra { display: none !important; }
+    .measure-scan-stage.measure-simple .chip-extra { display: none !important; }
+    .measure-scan-stage.measure-simple .body-mark-extra {
+      display: inline !important;
+      opacity: 0 !important;
+      pointer-events: auto;
+    }
+    .measure-scan-stage.measure-simple line.body-mark-extra,
+    .measure-scan-stage.measure-simple .body-mark-hit.body-mark-extra {
+      display: inline !important;
+      pointer-events: stroke;
+    }
     .measure-scan-stage.measure-simple .chips-column--left { display: none !important; }
     .measure-extra-toggle {
       display: block;

@@ -149,7 +149,7 @@ def wrap(
 <footer><p>짤 2026 FITME. All rights reserved. 쨌 <a href="/privacy" style="color:var(--muted);">Privacy</a> 쨌 <a href="/terms" style="color:var(--muted);">Terms</a> 쨌 <a href="/contact" style="color:var(--muted);">Contact</a> 쨌 <a href="/about" style="color:var(--muted);">About</a></p></footer>
 <link rel="stylesheet" href="/assets/fitme-ads.css?v=10">
 <script defer src="/assets/fitme-ads.js?v=10"></script>
-<script defer src="/cookie-consent.js?v=12"></script>
+<script defer src="/cookie-consent.js?v=13"></script>
 <script defer src="/assets/fitme-share.js?v=8"></script>
 </body>
 </html>

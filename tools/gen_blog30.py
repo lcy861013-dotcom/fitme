@@ -274,7 +274,7 @@ def write_ko() -> None:
 <footer><p>© 2026 FITME. 모든 권리 보유. · <a href="/ko/privacy" style="color:var(--muted);">개인정보처리방침</a> · <a href="/ko/terms" style="color:var(--muted);">이용약관</a> · <a href="/ko/contact" style="color:var(--muted);">문의</a> · <a href="/ko/about" style="color:var(--muted);">소개</a></p></footer>
 <link rel="stylesheet" href="/assets/fitme-ads.css?v=11">
 <script defer src="/assets/fitme-ads.js?v=12"></script>
-<script defer src="/cookie-consent.js?v=12"></script>
+<script defer src="/cookie-consent.js?v=13"></script>
 <script defer src="/assets/fitme-share.js?v=8"></script>
 </body>
 </html>
@@ -450,7 +450,7 @@ def write_en() -> None:
 <footer><p>© 2026 FITME. All rights reserved. · <a href="/privacy" style="color:var(--muted);">Privacy</a> · <a href="/terms" style="color:var(--muted);">Terms</a> · <a href="/contact" style="color:var(--muted);">Contact</a> · <a href="/about" style="color:var(--muted);">About</a></p></footer>
 <link rel="stylesheet" href="/assets/fitme-ads.css?v=11">
 <script defer src="/assets/fitme-ads.js?v=12"></script>
-<script defer src="/cookie-consent.js?v=12"></script>
+<script defer src="/cookie-consent.js?v=13"></script>
 <script defer src="/assets/fitme-share.js?v=8"></script>
 </body>
 </html>
